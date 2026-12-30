@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.5.2
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
 
 # Calibre-Web reads a library, it does not convert one. Everything this app can
 # do with a book that is not simply handing it over, the "Convert" button, the
@@ -17,7 +17,7 @@ FROM ${BUILD_FROM} AS calibre
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG BUILD_ARCH=amd64
-ARG CALIBRE_VERSION="9.18.0"
+ARG CALIBRE_VERSION="9.21.0"
 RUN \
     apt-get update \
     \
@@ -69,7 +69,7 @@ ENV \
 # metadata read out of an uploaded book, and the comic and Kobo support are all
 # in here. Version ranges are upstream's own, from the same file the extra is
 # built out of.
-ARG CALIBRE_WEB_VERSION="0.6.27"
+ARG CALIBRE_WEB_VERSION="0.6.28"
 RUN \
     apt-get update \
     \
@@ -139,8 +139,8 @@ RUN \
     && apt-get install -y --no-install-recommends \
         ghostscript=10.05.1~dfsg-1+deb13u3 \
         libmagic1t64=1:5.46-5 \
-        libmagickwand-7.q16-10=8:7.1.1.43+dfsg1-1+deb13u14 \
-        nginx=1.26.3-3+deb13u10 \
+        libmagickwand-7.q16-10=8:7.1.1.43+dfsg1-1+deb13u15 \
+        nginx=1.26.3-3+deb13u12 \
         python3=3.13.5-1 \
         sqlite3=3.46.1-7+deb13u2 \
         unrar-free=1:0.3.1-1 \
@@ -182,7 +182,7 @@ RUN \
 # alternative is a path that the app blanks out the next time somebody saves the
 # configuration page.
 ARG BUILD_ARCH=amd64
-ARG KEPUBIFY_VERSION="5.0.0"
+ARG KEPUBIFY_VERSION="5.1.0"
 RUN \
     if [[ "${BUILD_ARCH}" = "aarch64" ]]; then ARCH="arm64"; fi \
     && if [[ "${BUILD_ARCH}" = "amd64" ]]; then ARCH="64bit"; fi \
